@@ -138,35 +138,72 @@ def check_heralded():
     return success_pairs, t, probability, one_way, sep
 
 
-def check_interactive(pairs, t, probability, one_way, sep):
-    delta = D(1) / 8
-    epsilon = D(2)
+def bloch_ket(direction):
+    x, y, z = map(float, direction)
+    first = sqrt((1 + z) / 2)
+    return first, complex(x, y) / (2 * first)
+
+
+def overlap(left, right):
+    return dot(tuple(value.conjugate() for value in left), right)
+
+
+def check_interactive(one_way, sep):
+    q, u, _ = flat_pair()[0]
+    check_close(sum(D(1) / 2 for _ in SIGNS), D(2))
+    for j in range(3):
+        check_close(sum(q * signs[j] / 2 for signs in SIGNS), D(0))
+
+    trace = D(0)
     success = D(0)
-    for sign in (-1, 1):
-        probabilities = [
-            (1 + sign * epsilon * (a[0] - t * b[0])) / len(pairs) for a, b in pairs
-        ]
-        if min(probabilities) <= 0:
-            raise AssertionError("Interactive conditional measurement is not positive")
-        check_close(sum(probabilities), D(1))
-        for i in range(3):
-            check_close(sum(p * b[i] for p, (_, b) in zip(probabilities, pairs, strict=True)), D(0))
-        for p, (a, _) in zip(probabilities, pairs, strict=True):
-            weight = (1 - delta**2) / (2 * (1 - sign * delta * a[0]))
-            residual_bloch = tuple((sign * delta if i == 0 else 0) - weight * a[i] for i in range(3))
-            check_close((1 - weight) ** 2, dot(residual_bloch, residual_bloch))
-            if not 0 < weight < 1:
-                raise AssertionError("Alice's conditional effect is not within her weak effect")
-            success += 2 * p * weight * probability
-    if not one_way < success < sep:
-        raise AssertionError("Interactive protocol failed to improve one-way success")
-    print(f"Interactive exact heralding: explicit three-step success {success:.9f}")
+    marker_kets = tuple(bloch_ket(vertex) for vertex in TETRAHEDRON)
+    for signs in SIGNS:
+        conditional = []
+        for axis, parity in product(range(3), (-1, 1)):
+            a = tuple(D(sign) * (q if j == axis else parity * u) for j, sign in enumerate(signs))
+            b = tuple(D(sign) * (q if j == axis else -parity * u) for j, sign in enumerate(signs))
+            weight = (2 * u - parity * q) / (6 * u)
+            fraction = (1 - parity * q / u) / 2
+            if not weight > 0 or not 0 < fraction < 1:
+                raise AssertionError("Invalid conditional effect")
+            conditional.append((weight, a))
+            check_close(dot(a, a), D(1))
+            check_close(dot(b, b), D(1))
+            for j in range(3):
+                check_close((1 - fraction) * a[j] + fraction * b[j], q * signs[j])
+
+            leaf_trace = weight * fraction / 2
+            trace += leaf_trace
+            probabilities = branch_probabilities(a, b)
+            for probability in probabilities:
+                check_close(probability, probabilities[0])
+            success += leaf_trace * probabilities[0]
+
+            ket_a, ket_b = bloch_ket(a), bloch_ket(b)
+            magnitude = sqrt(float(leaf_trace * probabilities[0]))
+            for marker in marker_kets:
+                complex_amplitude = sqrt(float(leaf_trace)) * overlap(ket_a, marker)
+                complex_amplitude *= overlap(ket_b, marker).conjugate()
+                corrected = complex_amplitude * complex_amplitude.conjugate() / abs(complex_amplitude)
+                if abs(corrected - magnitude) > 1e-14:
+                    raise AssertionError("The corrected branch is not a scalar identity")
+
+        check_close(sum(weight for weight, _ in conditional), D(2))
+        for j in range(3):
+            check_close(sum(weight * a[j] for weight, a in conditional), D(0))
+
+    check_close(trace, 4 / (1 - dot(*flat_pair())))
+    check_close(success, sep)
+    if not one_way < success:
+        raise AssertionError("Two-message optimum must exceed the one-way optimum")
+    print(f"Interactive exact heralding: two-message optimum {success:.9f}")
 
 
 def main():
     check_bell_readout()
     check_deterministic()
-    check_interactive(*check_heralded())
+    *_, one_way, sep = check_heralded()
+    check_interactive(one_way, sep)
 
 
 if __name__ == "__main__":

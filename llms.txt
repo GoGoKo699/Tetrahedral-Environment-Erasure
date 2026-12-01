@@ -7,7 +7,7 @@
 - [Model](science/model.md): tetrahedral records, the fixed split bath, conditional system operations, and fidelity and heralding conventions.
 - [Exact recovery](science/recovery.md): Bell construction, the local protocol for up to three labels, minimum gate and message resources, and perturbation stability.
 - [Deterministic fidelity](science/measurements.md): rank-one separable refinement, conditional recovery, a constructive one-way lower bound and a separable upper bound.
-- [Heralded exact recovery](science/heralded.md): the bath defines success, the accepted system correction is trace preserving, and distinct bounds apply to one-way, interactive and separable readout.
+- [Heralded exact recovery](science/heralded.md): the bath defines success, the accepted system correction is trace preserving, and two inter-bath messages attain the separable optimum, strictly above the one-way optimum.
 - [Related work](references/RELATED_WORK.md): unrestricted environment-assisted correction, entanglement assistance and related measurement models.
 
 ## Study and verification
