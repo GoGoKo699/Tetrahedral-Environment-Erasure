@@ -1,0 +1,25 @@
+# Related work
+
+Tetrahedral Environment Erasure studies a fixed, single-use dephasing interaction. A four-level input leaves a product record in two qubit environments. One Bell measurement and conditional phase correction recover the unknown input exactly. Every separable POVM across the cut between the two environment holders has a deterministic fidelity gap. The optimal separable success probability for exact recovery heralded by the environment is $2/(3\sqrt{3})$.
+
+Citation metadata for the papers below is available in [BibTeX](references.bib).
+
+## Environment-assisted correction
+
+Gregoratti and Werner give the exact correction criterion for a specified environment measurement in Proposition 2 of *Quantum Lost and Found*. A refined Kraus operator $K$ admits a trace-preserving conditional reversal exactly when $K^\dagger K$ is a scalar multiple of the identity. Their Proposition 8 also gives the optimal entanglement-fidelity contribution $(\mathrm{Tr}|K|)^2/d^2$. The diagonal specialization here connects those formulas to four tetrahedral outcome probabilities. The new optimizations concern which Kraus decompositions the two environment holders can realize. [J. Mod. Opt. 50, 915–933 (2003)](https://doi.org/10.1080/09500340308234541) · [arXiv](https://arxiv.org/abs/quant-ph/0209025)
+
+Buscemi, Chiribella and D’Ariano prove that all qubit and qutrit dephasing channels admit exact correction with access to a joint environment measurement. Their four-level counterexample uses a correlation matrix outside the random-unitary class, so full environment access still fails. The tetrahedral channel here is random-unitary and has an explicit recovery measurement on its specified dilation. Its four-level obstruction arises when the measurement effects must be separable across the two records. [Phys. Rev. Lett. 95, 090501 (2005)](https://doi.org/10.1103/PhysRevLett.95.090501)
+
+Buscemi’s information–disturbance analysis connects channel correction to erasure of input information from probe outcomes. In the present construction, the Bell outcome probabilities are independent of the logical label. The quantitative converse bounds how well separable effects on these particular probes can reproduce that property while resolving the conditional phase. [Phys. Rev. Lett. 99, 180501 (2007)](https://doi.org/10.1103/PhysRevLett.99.180501)
+
+The low-dimensional achievability uses the established simultaneous zero-diagonal result for two traceless Hermitian matrices. At each node of the local measurement tree, these matrices are differences of reduced environment marker states. Zero diagonals give the same probabilities on that fragment for all remaining conditioned markers. Repeating this step preserves the equality along every nonzero transcript. [Damm and Faßbender, Sect. 2.4, Proposition 13(b)](https://arxiv.org/html/1910.08813v2#S2.SS4)
+
+## Joint and local measurements by two assistants
+
+Laustsen, Verstraete and van Enk compare joint measurement with separate helper measurements when two assistants localize entanglement in a known pure state. Their Bell-measurement example uses entanglement swapping, and their quantitative analysis addresses average concurrence for two target qubits. Vairogs, Hermes and Leditzky extend this comparison to multipartite entanglement measures and graph states. The Choi input in the present task gives a purification of a maximally correlated state, with the two systems holding the product records as purifying assistants. The task requires recovery of every input by an operation on the receiver conditioned on the classical helper transcript. The fidelity converse covers all separable measurement effects. [Laustsen, Verstraete and van Enk, Quantum Inf. Comput. 3, 64–83 (2003)](https://arxiv.org/abs/quant-ph/0206192) · [Vairogs, Hermes and Leditzky, Quantum 10, 2007 (2026)](https://doi.org/10.22331/q-2026-02-23-2007)
+
+## Related projects
+
+Quantum-Temporal-Feedback-Eraser gives an exact qubit correction criterion with a common alphabet of inverse phases. The environment is measured within coherent temporal windows, and the theorem relates the correction alphabet to the convex hull of the window overlaps. The resource in the tetrahedral construction is joint measurement across a tensor product of two records. Its fidelity converse permits unrestricted exchange of classical messages between the record holders. [Exact criterion and alphabet theorem](https://github.com/GoGoKo699/Quantum-Temporal-Feedback-Eraser/blob/7042ad15763aeebaeeeb466e03b775a6537e2d6c/science/exact.md)
+
+Partial-Monitoring-Capacity compares an unrestricted collective helper with predetermined individual-use detector measurements in a partially collected decay channel. It studies asymptotic transmission with endpoint coding and an uncollected output field. Here both environment outputs of one use are available, and the converse includes adaptive local readout and all separable POVMs on those two outputs. [Communication model and measurement scope](https://github.com/GoGoKo699/Partial-Monitoring-Capacity/blob/0151618aebf4d0dc5b4e8e318beeb239a1a6c191/science/model.md)

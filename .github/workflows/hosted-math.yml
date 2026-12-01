@@ -1,0 +1,76 @@
+name: Hosted mathematics
+
+on:
+  pull_request:
+    paths:
+      - '**.md'
+      - 'verification/hosted_math/**'
+      - '.github/workflows/hosted-math.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosted-math-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CAPTURE_REVISION: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check out the exact proposed source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CAPTURE_REVISION }}
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install the capture runtime
+        run: |
+          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
+          node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
+      - name: Probe README mathematics at both widths
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          node verification/hosted_math/probe_hosted_math.cjs \
+            --root "$GITHUB_WORKSPACE" \
+            --repository "$GITHUB_REPOSITORY" \
+            --revision "$CAPTURE_REVISION" \
+            --page README.md \
+            --output "$RUNNER_TEMP/hosted-probe"
+      - name: Compare every hosted mathematical expression
+        if: ${{ !cancelled() }}
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          capture() {
+            node verification/hosted_math/capture_hosted_math.cjs \
+              --root "$GITHUB_WORKSPACE" \
+              --repository "$GITHUB_REPOSITORY" \
+              --revision "$CAPTURE_REVISION" "$@"
+          }
+          first="$RUNNER_TEMP/hosted-math-first"
+          if capture --output "$first"; then
+            exit 0
+          fi
+          if test -f "$first/hosted-report.json" && grep -Eq 'HTTP (502|503|504)' "$first/hosted-report.json"; then
+            capture --resume-from "$first" --output "$RUNNER_TEMP/hosted-math-resumed"
+          else
+            exit 1
+          fi
+      - name: Retain the hosted evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosted-math-${{ env.CAPTURE_REVISION }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hosted-probe
+            ${{ runner.temp }}/hosted-math-first
+            ${{ runner.temp }}/hosted-math-resumed
+          if-no-files-found: warn
+          retention-days: 14
