@@ -12,7 +12,7 @@ Expected output
 Bell readout: Gram matrix and four corrected identity branches verified
 Deterministic: one-way fidelity 0.875000, SEP upper bound 0.881649658
 Exact heralding: one-way 0.357265590, SEP 0.384900179
-Interactive exact heralding: explicit three-step success 0.361372778
+Interactive exact heralding: two-message optimum 0.384900179
 ```
 
 | Check | What it verifies |
@@ -20,6 +20,6 @@ Interactive exact heralding: explicit three-step success 0.361372778
 | [Bell readout](../science/recovery.md) | Explicit complex product records have the stated Gram matrix. Each Bell outcome followed by its phase correction acts as a scalar identity on the four-level system. |
 | [Deterministic measurements](../science/measurements.md) | The conditional qubit effects are positive and complete. Their branch fidelities give $`F_e=7/8`$. The script also evaluates the analytic SEP upper bound. |
 | [Exact heralding](../science/heralded.md) | Tetrahedral orbits give a complete SEP measurement and input-independent probabilities for all accepted effects. The one-way construction reproduces its stated success probability. |
-| [Interactive heralding](../science/heralded.md) | The Bob effects sum to identity after either weak Alice outcome. Alice's final success effect lies within her weak effect. The resulting exact success rate exceeds the one-way optimum. |
+| [Interactive heralding](../science/heralded.md) | Bob's four initial weak effects and Alice's six conditional effects form complete local measurements. Bob's final effects split the initial effect into the stated positive branches. The phase-corrected accepted Kraus operators are scalar identities, and their total success matches the separable optimum. |
 
 The complex-amplitude checks use double precision with absolute tolerance $`10^{-14}`$. The measurement checks use 60-digit decimal arithmetic and absolute tolerance $`10^{-52}`$ for equality checks. The [scientific account](../science/README.md) supplies the analytical converse bounds and the proof of local recoverability for every pure-record dilation with up to three labels.

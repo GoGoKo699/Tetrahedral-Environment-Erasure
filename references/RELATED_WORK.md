@@ -1,6 +1,6 @@
 # Related work
 
-Tetrahedral Environment Erasure studies a fixed, single-use dephasing interaction. A four-level input leaves a product record in two qubit environments. One Bell measurement and conditional phase correction recover the unknown input exactly. Every separable POVM across the cut between the two environment holders has a deterministic fidelity gap. The optimal separable success probability for exact recovery heralded by the environment is $2/(3\sqrt{3})$.
+Tetrahedral Environment Erasure studies a fixed, single-use dephasing interaction. A four-level input leaves a product record in two qubit environments. One Bell measurement and conditional phase correction recover the unknown input exactly. Every separable POVM across the cut between the two environment holders has a deterministic fidelity gap. The optimal separable success probability for exact recovery heralded by the environment is $2/(3\sqrt{3})$. Two messages between the bath holders suffice to attain it, whereas the one-way optimum is smaller.
 
 Citation metadata for the papers below is available in [BibTeX](references.bib).
 

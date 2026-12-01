@@ -8,10 +8,20 @@ For the tetrahedral product markers, the success probabilities are as follows.
 | --- | ---: |
 | Joint Bell readout | $`1`$ |
 | Separable POVM, optimum | $`2\sqrt3/9\approx0.38490018`$ |
-| Interactive LOCC, explicit protocol | $`\approx0.36137278`$ |
+| Interactive LOCC, optimum with two inter-bath messages | # Exact recovery heralded by the bath readout
+
+The bath record declares which runs succeeded, and the system applies a trace-preserving correction conditioned on the record. The combined channel on successful runs must equal $`P_{\mathrm{succ}}\mathrm{id}`$ as a trace-decreasing map. Thus the success probability is the same for every input, including inputs entangled with a reference. A receiver with its own heralded inverse filter defines a different optimization problem.
+
+For the tetrahedral product markers, the success probabilities are as follows.
+
+| Bath measurement | Success probability |
+| --- | ---: |
+| Joint Bell readout | $`1`$ |
+| Separable POVM, optimum | $`2\sqrt3/9\approx0.38490018`$ |
+2\sqrt3/9\approx0.38490018`$ |
 | One-way LOCC, optimum | $`(8-4\sqrt3)/3\approx0.35726559`$ |
 
-Here LOCC means local operations and classical communication without shared entanglement. For one-way LOCC, classical messages between the bath fragments travel in one direction, and the receiver obtains the full record. The separable optimum is an upper bound for all LOCC protocols.
+Here LOCC means local operations and classical communication without shared entanglement. For one-way LOCC, classical messages between the bath fragments travel in one direction, and the receiver obtains the full record. Two messages between the bath holders attain the separable optimum. The receiver also obtains the record for the conditional phase correction.
 
 ## Flat product outcomes
 
@@ -62,40 +72,43 @@ Refine the first helper's measurement into rank-one effects. The second helper m
 
 To attain it, the first helper uses the uniform tetrahedral orbit of the equality direction $`a`$ as a local POVM, with each projector receiving effect weight $`2/12`$. The second helper measures the projective basis $`\{\overline{P_b},I-\overline{P_b}\}`$ using the corresponding rotated direction $`b`$. Declare success only for the first projector. The resulting probability is $`c_{*}/2=(8-4\sqrt3)/3`$.
 
-## A three-step interactive protocol
+## An optimal interactive protocol
 
-The first helper measures the two weak effects $`M_{\pm}=(I\pm\delta X)/2`$, using Kraus operators $`M_{\pm}^{1/2}`$, and sends the sign to the second helper. Here $`X`$ is the Pauli matrix in the first Bloch coordinate and $`0\le\delta\lt 1`$. Let $`\Omega`$ be the uniform orbit of the equality pair. The second helper measures effects $`2\pi_{\pm}(a,b)\,\overline{P_b}`$ with
+Two messages between the bath holders suffice to realize an optimal separable measurement. Start with Bob, who keeps his qubit after a weak measurement. Its four Bloch vectors are the intersections of the chords joining the flat pairs above.
 
-```math
-\pi_{\pm}(a,b)=\frac1{12}\bigl[1\pm\epsilon(a_1-t_{*}b_1)\bigr],
-\qquad (a,b)\in\Omega.
-```
-
-Use $`\epsilon=2`$. All weights are nonnegative because $`(1-t_{*})q\lt 1/2`$ and $`(1+t_{*})u\lt 1/2`$. The orbit has zero first moments, $`\mathbb E_{\Omega} bb^{\mathsf T}=I/3`$, and $`\mathbb E_{\Omega} ab^{\mathsf T}=t_{*}I/3`$. These imply $`\sum\pi_{\pm}=1`$ and $`\mathbb E_{\pi_{\pm}}b=0`$, so the effects form a POVM. The result identifies the pair to the first helper.
-
-After receiving the second result, the first helper performs a final binary measurement. The success effect on the original first-helper input is $`w_{\pm} P_a`$, with
+Set $`q=2-\sqrt3`$ and $`u=\sqrt{2\sqrt3-3}`$, as in the flat pair. Let $`s=(s_1,s_2,s_3)`$ range over sign triples with positive product. Bob applies the Lüders instrument with effects
 
 ```math
-w_{\pm}=\frac1{\langle a|M_{\pm}^{-1}|a\rangle}
-=\frac{1-\delta^2}{2(1\mp\delta a_1)}.
+F_s=\frac12\overline{P_{qs}}=\frac{I+\overline{(qs)\cdot\sigma}}4 .
 ```
 
-Here $`|a\rangle`$ is a unit vector spanning $`P_a`$. The choice follows from $`w_{\pm} P_a\le M_{\pm}`$, and is implemented after the weak measurement using success effect $`w_{\pm} M_{\pm}^{-1/2}P_aM_{\pm}^{-1/2}`$. Every successful product outcome satisfies the flatness condition. The two weak-outcome protocols are related by a tetrahedral sign flip, giving
+Here the Bloch projector notation extends to $`P_x=(I+x\cdot\sigma)/2`$ for vectors of norm at most one. Since the sign triples sum to zero, the four effects sum to identity. Their eigenvalues are positive because $`\sqrt3q\lt1`$. Bob sends $`s`$ to Alice.
+
+For a coordinate $`i`$ and sign $`e\in\{+1,-1\}`$, let $`a_{i,e}`$ have component $`qs_i`$ on coordinate $`i`$ and components $`eu s_j`$ on the other coordinates. Define $`b_{i,e}=a_{i,-e}`$. In each branch the pair is a tetrahedral rotation of the flat pair. Alice measures the six effects
 
 ```math
-P_{\mathrm{succ}}=\frac{c_{*}}{2}
-\mathbb E_{\pi_{+}}\frac{1-\delta^2}{1-\delta a_1}.
+G_{i,e}=\frac{2w_e}{3}P_{a_{i,e}},\qquad
+w_e=\frac{2u-eq}{4u}.
 ```
 
-At $`\delta=0`$ this equals the one-way optimum. Its derivative at zero is positive because $`\mathbb E_{\pi_{+}}a_1=\epsilon(1-t_{*}^2)/3\gt 0`$. For an explicit evaluation, $`|a_1|=q`$ with uniform-orbit mass $`1/3`$ and $`b_1=a_1`$. On the complementary mass, $`|a_1|=u`$ and $`b_1=-a_1`$. Each case splits equally between the two signs before applying the weights. Thus
+The weights are positive and sum to one over the two signs. For each coordinate $`j`$, the normalized Bloch mean is $`s_j[q+2u(w_+-w_-)]/3=0`$. The effects therefore sum to identity. Alice sends $`(i,e)`$ to Bob.
+
+Bob splits his original effect into two rank-one effects. Put $`\lambda_e=(1-eq/u)/2`$. The chord identity reads
 
 ```math
-P_{\mathrm{succ}}
-=\frac{c_{*}}{2}(1-\delta^2)
-\left[
-\frac{1+\epsilon\delta(1-t_{*})q^2}{3(1-\delta^2q^2)}
-+\frac{2[1+\epsilon\delta(1+t_{*})u^2]}{3(1-\delta^2u^2)}
-\right].
+(1-\lambda_e)a_{i,e}+\lambda_e b_{i,e}=qs .
 ```
 
-Taking $`\delta=1/8`$ gives $`P_{\mathrm{succ}}=0.36137277\ldots`$. This establishes a strict gain from exchanging messages in both directions. The sharp success probability for unrestricted adaptive LOCC remains open here.
+It follows that the success effect $`E=(\lambda_e/2)\overline{P_{b_{i,e}}}`$ and the failure effect $`F_s-E=((1-\lambda_e)/2)\overline{P_{a_{i,e}}}`$ are positive and sum to $`F_s`$. On his retained qubit Bob measures $`F_s^{-1/2}EF_s^{-1/2}`$ and its complement. This implements the two effects relative to the original bath input.
+
+A successful leaf has the product directions $`a_{i,e},b_{i,e}`$, with constant branch modulus across all four system labels. The system receiver uses the full accepted record for the same diagonal phase correction as before. In each accepted branch the corrected system Kraus operator is a scalar times the identity, including when the input carries a reference.
+
+The total trace-normalized weight of the successful effects is
+
+```math
+p=\sum_{e=\pm1}w_e\lambda_e
+=\frac12+\frac{q^2}{4u^2}
+=\frac1{1-t_*}.
+```
+
+Multiplying by the common flat-branch factor $`c_*`$ gives $`P_{\mathrm{succ}}=2/(3\sqrt3)`$. This saturates the upper bound for all separable bath measurements. The one-way optimum is strictly smaller, so reaching this success probability requires at least two inter-bath messages. The transmission of the accepted record to the system receiver is separate from the bath holders' two messages.
