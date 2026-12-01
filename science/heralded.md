@@ -8,17 +8,7 @@ For the tetrahedral product markers, the success probabilities are as follows.
 | --- | ---: |
 | Joint Bell readout | $`1`$ |
 | Separable POVM, optimum | $`2\sqrt3/9\approx0.38490018`$ |
-| Interactive LOCC, optimum with two inter-bath messages | # Exact recovery heralded by the bath readout
-
-The bath record declares which runs succeeded, and the system applies a trace-preserving correction conditioned on the record. The combined channel on successful runs must equal $`P_{\mathrm{succ}}\mathrm{id}`$ as a trace-decreasing map. Thus the success probability is the same for every input, including inputs entangled with a reference. A receiver with its own heralded inverse filter defines a different optimization problem.
-
-For the tetrahedral product markers, the success probabilities are as follows.
-
-| Bath measurement | Success probability |
-| --- | ---: |
-| Joint Bell readout | $`1`$ |
-| Separable POVM, optimum | $`2\sqrt3/9\approx0.38490018`$ |
-2\sqrt3/9\approx0.38490018`$ |
+| Interactive LOCC, optimum with two inter-bath messages | $`2\sqrt3/9\approx0.38490018`$ |
 | One-way LOCC, optimum | $`(8-4\sqrt3)/3\approx0.35726559`$ |
 
 Here LOCC means local operations and classical communication without shared entanglement. For one-way LOCC, classical messages between the bath fragments travel in one direction, and the receiver obtains the full record. Two messages between the bath holders attain the separable optimum. The receiver also obtains the record for the conditional phase correction.
