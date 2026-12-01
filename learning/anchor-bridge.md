@@ -1,0 +1,34 @@
+# From channel representations to a local quantum eraser
+
+John Watrous, *The Theory of Quantum Information* (Cambridge University Press, 2018), supplies the background on channel representations, measurements, fidelity and separability. The author provides a [manuscript of the book](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf) and [chapter downloads](https://jhwatrous.github.io/books-and-courses.html).
+
+## Textbook reading
+
+| Section | What to use here | Project step |
+|---|---|---|
+| §2.2.2, representations and characterizations of channels | Switch between the isometry, Kraus operators and Choi representation. Watrous writes $J(\Phi)$ for the unnormalized Choi operator. For a channel with $d$ input levels, the normalized state used here is $J(\Phi)/d$. | [Model](../science/model.md), [measurement bounds](../science/measurements.md) |
+| §§2.3.1–2.3.2, measurements | A measurement of the bath produces a classical outcome. Retaining the system gives a separate unnormalized system map for each outcome. The outcome probability is the trace of its branch. | [Model](../science/model.md), [recovery](../science/recovery.md) |
+| §3.2, the fidelity function | Watrous uses the root-fidelity convention. Between diagonal states it is $\sum_j\sqrt{p_jq_j}$. The project squares this quantity for its product-branch score. Theorem 3.33 connects it to total variation for classical laws. | [Measurement bounds](../science/measurements.md) |
+| §§4.1.1, 4.1.3, mixed-unitary and Schur channels | The entries of the marker Gram matrix act on the system density matrix entrywise. A measurement on the bath can realize a diagonal-unitary decomposition by providing the receiver with a classical correction label. | [Model](../science/model.md), [recovery](../science/recovery.md) |
+| §6.1.3, separable and LOCC measurements | Effects of a local measurement protocol with classical communication are separable across the bath cut. This inclusion lets a bound on separable effects constrain every adaptive local protocol in the model. | [Measurement bounds](../science/measurements.md), [heralded recovery](../science/heralded.md) |
+
+## A two-label eraser
+
+Let a system qubit record its basis label in another qubit by
+
+```math
+V|0\rangle=|0\rangle_S|0\rangle_B,\qquad
+V|1\rangle=|1\rangle_S|1\rangle_B.
+```
+
+Tracing out the bath gives complete dephasing. Instead, measure the bath in the $|+\rangle,|-\rangle$ basis. The two system branches have Kraus operators
+
+```math
+D_+=\frac{I}{\sqrt{2}},\qquad D_-=\frac{Z}{\sqrt{2}}.
+```
+
+Both outcomes occur with probability $1/2$ for every input. On the minus outcome the receiver applies $Z$, after which both branches are proportional to the identity. The same correction preserves the system's coherence with an untouched reference because the corrected branch acts as a scalar identity on the system.
+
+The tetrahedral example uses four labels and two bath qubits. Its Bell measurement produces four analogous branches. The scalar magnitudes within a branch are the same for every label, while the phases specify the required correction. The [recovery proof](../science/recovery.md) supplies this measurement construction and the sequential local strategy for up to three labels. The [separable converse](../science/measurements.md) uses product effects and tetrahedral moment constraints to show why four labels can behave differently. [Heralded recovery](../science/heralded.md) uses the same branch condition to quantify the success possible when the bath may report failure.
+
+The [30 milestones](README.md) follow these steps from the recording isometry through the three measurement classes.
