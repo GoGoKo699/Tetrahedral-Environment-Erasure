@@ -16,7 +16,7 @@ P_j=|\psi_j\rangle\langle\psi_j|
 
 Here $`\sigma=(X,Y,Z)`$ and $`r_j`$ runs through $`(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)`$ divided by $`\sqrt3`$. Complex conjugation uses the computational basis. The two fresh bath qubits can interact with the system in succession, each through its own basis-controlled preparation. Conditional on the basis label their records are product. For any input, the reduced bath state is the mixture of product projectors with weights $`\rho_{jj}`$.
 
-The marker Gram matrix has diagonal entries 1 and all off-diagonal entries $`1/3`$. Indeed $`\langle\mu_k|\mu_j\rangle=\operatorname{Tr}(P_kP_j)=(1+r_k\cdot r_j)/2`$. Thus the system channel is
+The marker Gram matrix has diagonal entries 1 and all off-diagonal entries $`1/3`$. Indeed $`\langle\mu_k|\mu_j\rangle=\mathrm{Tr}(P_kP_j)=(1+r_k\cdot r_j)/2`$. Thus the system channel is
 
 ```math
 \mathcal D(\rho)=\tfrac13\rho+\tfrac23\sum_j |j\rangle\langle j|\rho|j\rangle\langle j|.

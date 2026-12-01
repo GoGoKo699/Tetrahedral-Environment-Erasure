@@ -18,17 +18,17 @@ $$
 |D_{jj}|^2=\frac{w}{4}(1+a\cdot r_j)(1+b\cdot r_j).
 $$
 
-The branch contributes at most $(\sum_j |D_{jj}|)^2/16$ to $F_{\mathrm e}$. Indeed, if the trace-preserving recovery has Kraus operators $L_\ell$, its branch contribution is $\sum_\ell |\operatorname{Tr}(L_\ell D)|^2/16$. For each $j$, the vector $((L_\ell)_{jj})_\ell$ has norm at most one by trace preservation. The triangle inequality gives the bound, and a diagonal phase correction attains it.
+The branch contributes at most $(\sum_j |D_{jj}|)^2/16$ to $F_{\mathrm e}$. Indeed, if the trace-preserving recovery has Kraus operators $L_{\ell}$, its branch contribution is $\sum_{\ell} |\mathrm{Tr}(L_{\ell} D)|^2/16$. For each $j$, the vector $((L_{\ell})_{jj})_{\ell}$ has norm at most one by trace preservation. The triangle inequality gives the bound, and a diagonal phase correction attains it.
 
 Set $\alpha_k=w_k/4$ and $p^a_j=(1+a\cdot r_j)/4$. The $\alpha_k$ sum to one because the POVM sums to the identity on a four-dimensional bath. The best correction of the refined measurement gives
 
 $$
-F_{\mathrm e}=\mathbb E_\alpha f(a,b),
+F_{\mathrm e}=\mathbb E_{\alpha} f(a,b),
 \qquad
 f(a,b)=\left(\sum_j\sqrt{p_j^a p_j^b}\right)^2 .
 $$
 
-Completeness also gives $\mathbb E_\alpha a_i b_j=0$ for every $i,j$ by taking Pauli correlations. In particular, $\mathbb E_\alpha(a\cdot b)=0$. The same identities hold for a continuous product refinement by integration against the trace-normalized outcome measure.
+Completeness also gives $\mathbb E_{\alpha} a_i b_j=0$ for every $i,j$ by taking Pauli correlations. In particular, $\mathbb E_{\alpha}(a\cdot b)=0$. The same identities hold for a continuous product refinement by integration against the trace-normalized outcome measure.
 
 ## An upper bound for all separable readout
 

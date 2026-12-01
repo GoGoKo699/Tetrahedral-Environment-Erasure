@@ -7,7 +7,7 @@ The Bell receiver uses one inter-bath CNOT and a Hadamard before readout. Its fo
 The bath keeps a pair of records for each basis label $`j`$. Their overlaps reduce every off-diagonal matrix element by the same factor. The channel seen by the system alone is
 
 ```math
-\mathcal D(\rho)=\tfrac13\rho+\tfrac23\operatorname{diag}(\rho).
+\mathcal D(\rho)=\tfrac13\rho+\tfrac23\mathrm{diag}(\rho).
 ```
 
 | Bath measurement | Deterministic entanglement fidelity | Probability of exact recovery with a bath herald |

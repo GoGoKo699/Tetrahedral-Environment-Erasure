@@ -2,7 +2,7 @@
 
 ## Bell readout
 
-Use vectorization $`\operatorname{vec}(|u\rangle\langle v|)=|u\rangle|\bar v\rangle`$. The bath markers are $`\operatorname{vec}(P_j)`$. The Bell basis consists, up to phase, of $`\operatorname{vec}(I)/\sqrt2`$ and $`\operatorname{vec}(\sigma_k)/\sqrt2`$. The marker amplitudes in this basis are
+Use vectorization $`\mathrm{vec}(|u\rangle\langle v|)=|u\rangle|\bar v\rangle`$. The bath markers are $`\mathrm{vec}(P_j)`$. The Bell basis consists, up to phase, of $`\mathrm{vec}(I)/\sqrt2`$ and $`\mathrm{vec}(\sigma_k)/\sqrt2`$. The marker amplitudes in this basis are
 
 ```math
 \tfrac1{\sqrt 2},
@@ -33,8 +33,8 @@ At four levels, the tetrahedral example has exact Bell recovery and a [strict se
 
 In a circuit model with free local gates, local measurements and classical communication on the bath, an initially unentangled apparatus with no quantum communication needs at least one inter-bath entangling gate. Zero such gates give an LOCC measurement and obey the strict fidelity bound. The Bell circuit attains one.
 
-At least four different bath messages are needed for exact recovery. For each message, the bath induces a trace-nonincreasing system map with diagonal Kraus operators $`D_\ell`$. If the combined recovered channel is the identity, positivity of its rank-one Choi matrix forces each composed Kraus operator $`R_kD_\ell`$ to be a scalar identity. In any nonzero branch at least one such scalar is nonzero. The corresponding $`R_k`$ is invertible, forcing all the $`D_\ell`$ for that message to be proportional. The original channel has Choi rank four, equal to the rank of its marker Gram matrix. A sum of single-Kraus message branches therefore needs at least four terms. The Bell readout meets that alphabet bound.
+At least four different bath messages are needed for exact recovery. For each message, the bath induces a trace-nonincreasing system map with diagonal Kraus operators $`D_{\ell}`$. If the combined recovered channel is the identity, positivity of its rank-one Choi matrix forces each composed Kraus operator $`R_kD_{\ell}`$ to be a scalar identity. In any nonzero branch at least one such scalar is nonzero. The corresponding $`R_k`$ is invertible, forcing all the $`D_{\ell}`$ for that message to be proportional. The original channel has Choi rank four, equal to the rank of its marker Gram matrix. A sum of single-Kraus message branches therefore needs at least four terms. The Bell readout meets that alphabet bound.
 
 ## Stability of the fidelity separation
 
-Let $`W`$ be an isometry on the same input and output spaces with $`\|W-V\|_\infty\le\delta`$. On any pure reference-extended input, the two output vectors differ by at most $`\delta`$ in Euclidean norm, so their half trace distance is at most $`\delta`$. Purification gives the same bound for mixed inputs. A fixed measurement and conditional correction preserve this upper bound on output distance. Consequently the Bell protocol on $`W`$ still has entanglement fidelity at least $`1-\delta`$, and every separable protocol on $`W`$ has fidelity at most $`1-[6(1+1/\sqrt6)]^{-1}+\delta`$. The gap is positive for $`\delta<[12(1+1/\sqrt6)]^{-1}`$.
+Let $`W`$ be an isometry on the same input and output spaces with $`\|W-V\|_{\infty}\le\delta`$. On any pure reference-extended input, the two output vectors differ by at most $`\delta`$ in Euclidean norm, so their half trace distance is at most $`\delta`$. Purification gives the same bound for mixed inputs. A fixed measurement and conditional correction preserve this upper bound on output distance. Consequently the Bell protocol on $`W`$ still has entanglement fidelity at least $`1-\delta`$, and every separable protocol on $`W`$ has fidelity at most $`1-[6(1+1/\sqrt6)]^{-1}+\delta`$. The gap is positive for $`\delta<[12(1+1/\sqrt6)]^{-1}`$.

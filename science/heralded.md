@@ -23,16 +23,16 @@ The four positive numbers $x_j$ are therefore the roots of
 
 $$
 X^4-4X^3+\frac{16}{3}X^2-4cX+c^2
-=(X^2-z_-X+c)(X^2-z_+X+c),
-\qquad z_\pm=2\pm\sqrt{2c-\frac43}.
+=(X^2-z_{-}X+c)(X^2-z_{+}X+c),
+\qquad z_{\pm}=2\pm\sqrt{2c-\frac43}.
 $$
 
-Reality and positivity require $z_-\ge2\sqrt c$. It follows that $\sqrt c\le1$ and, after squaring the inequality $2-2\sqrt c\ge\sqrt{2c-4/3}$, that $c-4\sqrt c+8/3\ge0$. Hence
+Reality and positivity require $z_{-}\ge2\sqrt c$. It follows that $\sqrt c\le1$ and, after squaring the inequality $2-2\sqrt c\ge\sqrt{2c-4/3}$, that $c-4\sqrt c+8/3\ge0$. Hence
 
 $$
-c\le c_*=\left(2-\frac2{\sqrt3}\right)^2,
+c\le c_{*}=\left(2-\frac2{\sqrt3}\right)^2,
 \qquad
-t\le t_*=13-8\sqrt3.
+t\le t_{*}=13-8\sqrt3.
 $$
 
 Equality holds for the pair
@@ -46,55 +46,55 @@ Indeed $q^2+2u^2=1$ and $u^2=\sqrt3\,q$. The latter identity cancels the $r_{j,1
 
 ## The exact separable optimum
 
-The trace-normalized weights of a product refinement are $\alpha=w/4$. They sum to one and the POVM completeness condition gives $\mathbb E_\alpha t=0$. If $p$ is the total trace-normalized weight of successful effects, then
+The trace-normalized weights of a product refinement are $\alpha=w/4$. They sum to one and the POVM completeness condition gives $\mathbb E_{\alpha} t=0$. If $p$ is the total trace-normalized weight of successful effects, then
 
 $$
-0=\mathbb E_\alpha t\le p t_*+(1-p),
+0=\mathbb E_{\alpha} t\le p t_{*}+(1-p),
 \qquad
-P_{\mathrm{succ}}\le c_*p\le\frac{c_*}{1-t_*}=\frac{2\sqrt3}{9}.
+P_{\mathrm{succ}}\le c_{*}p\le\frac{c_{*}}{1-t_{*}}=\frac{2\sqrt3}{9}.
 $$
 
-For achievability, rotate the equality pair jointly by the 12 proper rotations of the tetrahedron. These rotations act by a cyclic coordinate permutation and an even number of coordinate sign changes. A uniform average over this orbit has $\mathbb E a=\mathbb E b=0$ and $\mathbb E a_i b_j=(t_*/3)\delta_{ij}$. For an orbit of a pair with $a=b$, the same identities hold with $t=1$. Give the equality orbit total trace-normalized weight $1/(1-t_*)$ and give the orbit with $a=b$ the complementary weight. For each orbit point use the effect $4\alpha P_a\otimes\overline{P_b}$. Its Pauli expansion, averaged over the two orbits, has vanishing first and mixed moments. The effects therefore sum to $I_{AB}$. Exactly the equality-orbit outcomes are declared successful, and phase correction gives the claimed success probability.
+For achievability, rotate the equality pair jointly by the 12 proper rotations of the tetrahedron. These rotations act by a cyclic coordinate permutation and an even number of coordinate sign changes. A uniform average over this orbit has $\mathbb E a=\mathbb E b=0$ and $\mathbb E a_i b_j=(t_{*}/3)\delta_{ij}$. For an orbit of a pair with $a=b$, the same identities hold with $t=1$. Give the equality orbit total trace-normalized weight $1/(1-t_{*})$ and give the orbit with $a=b$ the complementary weight. For each orbit point use the effect $4\alpha P_a\otimes\overline{P_b}$. Its Pauli expansion, averaged over the two orbits, has vanishing first and mixed moments. The effects therefore sum to $I_{AB}$. Exactly the equality-orbit outcomes are declared successful, and phase correction gives the claimed success probability.
 
 ## The exact one-way optimum
 
-Refine the first helper's measurement into rank-one effects. The second helper may use the original outcome and ignore the extra refinement. For a fixed first direction $a$, an accepted product branch requires $x_j>0$ for every $j$. The four values $y_j$ are proportional to $1/x_j$ and sum to four. This fixes all $y_j$, which in turn fixes $b$. Consequently the total second-helper effect for successful outcomes is proportional to one rank-one projector and has trace at most one. Its trace-normalized weight in a qubit POVM is at most $1/2$. This proves $P_{\mathrm{succ}}\le c_*/2$. The argument also holds when the helper order is reversed.
+Refine the first helper's measurement into rank-one effects. The second helper may use the original outcome and ignore the extra refinement. For a fixed first direction $a$, an accepted product branch requires $x_j>0$ for every $j$. The four values $y_j$ are proportional to $1/x_j$ and sum to four. This fixes all $y_j$, which in turn fixes $b$. Consequently the total second-helper effect for successful outcomes is proportional to one rank-one projector and has trace at most one. Its trace-normalized weight in a qubit POVM is at most $1/2$. This proves $P_{\mathrm{succ}}\le c_{*}/2$. The argument also holds when the helper order is reversed.
 
-To attain it, the first helper uses the uniform tetrahedral orbit of the equality direction $a$ as a local POVM, with each projector receiving effect weight $2/12$. The second helper measures the projective basis $\{\overline{P_b},I-\overline{P_b}\}$ using the corresponding rotated direction $b$. Declare success only for the first projector. The resulting probability is $c_*/2=(8-4\sqrt3)/3$.
+To attain it, the first helper uses the uniform tetrahedral orbit of the equality direction $a$ as a local POVM, with each projector receiving effect weight $2/12$. The second helper measures the projective basis $\{\overline{P_b},I-\overline{P_b}\}$ using the corresponding rotated direction $b$. Declare success only for the first projector. The resulting probability is $c_{*}/2=(8-4\sqrt3)/3$.
 
 ## A three-step interactive protocol
 
-The first helper measures the two weak effects $M_\pm=(I\pm\delta X)/2$, using Kraus operators $M_\pm^{1/2}$, and sends the sign to the second helper. Here $X$ is the Pauli matrix in the first Bloch coordinate and $0\le\delta<1$. Let $\Omega$ be the uniform orbit of the equality pair. The second helper measures effects $2\pi_\pm(a,b)\,\overline{P_b}$ with
+The first helper measures the two weak effects $M_{\pm}=(I\pm\delta X)/2$, using Kraus operators $M_{\pm}^{1/2}$, and sends the sign to the second helper. Here $X$ is the Pauli matrix in the first Bloch coordinate and $0\le\delta<1$. Let $\Omega$ be the uniform orbit of the equality pair. The second helper measures effects $2\pi_{\pm}(a,b)\,\overline{P_b}$ with
 
 $$
-\pi_\pm(a,b)=\frac1{12}\bigl[1\pm\epsilon(a_1-t_*b_1)\bigr],
+\pi_{\pm}(a,b)=\frac1{12}\bigl[1\pm\epsilon(a_1-t_{*}b_1)\bigr],
 \qquad (a,b)\in\Omega.
 $$
 
-Use $\epsilon=2$. All weights are nonnegative because $(1-t_*)q<1/2$ and $(1+t_*)u<1/2$. The orbit has zero first moments, $\mathbb E_\Omega bb^{\mathsf T}=I/3$, and $\mathbb E_\Omega ab^{\mathsf T}=t_*I/3$. These imply $\sum\pi_\pm=1$ and $\mathbb E_{\pi_\pm}b=0$, so the effects form a POVM. The result identifies the pair to the first helper.
+Use $\epsilon=2$. All weights are nonnegative because $(1-t_{*})q<1/2$ and $(1+t_{*})u<1/2$. The orbit has zero first moments, $\mathbb E_{\Omega} bb^{\mathsf T}=I/3$, and $\mathbb E_{\Omega} ab^{\mathsf T}=t_{*}I/3$. These imply $\sum\pi_{\pm}=1$ and $\mathbb E_{\pi_{\pm}}b=0$, so the effects form a POVM. The result identifies the pair to the first helper.
 
-After receiving the second result, the first helper performs a final binary measurement. The success effect on the original first-helper input is $w_\pm P_a$, with
+After receiving the second result, the first helper performs a final binary measurement. The success effect on the original first-helper input is $w_{\pm} P_a$, with
 
 $$
-w_\pm=\frac1{\langle a|M_\pm^{-1}|a\rangle}
+w_{\pm}=\frac1{\langle a|M_{\pm}^{-1}|a\rangle}
 =\frac{1-\delta^2}{2(1\mp\delta a_1)}.
 $$
 
-Here $|a\rangle$ is a unit vector spanning $P_a$. The choice follows from $w_\pm P_a\le M_\pm$, and is implemented after the weak measurement using success effect $w_\pm M_\pm^{-1/2}P_aM_\pm^{-1/2}$. Every successful product outcome satisfies the flatness condition. The two weak-outcome protocols are related by a tetrahedral sign flip, giving
+Here $|a\rangle$ is a unit vector spanning $P_a$. The choice follows from $w_{\pm} P_a\le M_{\pm}$, and is implemented after the weak measurement using success effect $w_{\pm} M_{\pm}^{-1/2}P_aM_{\pm}^{-1/2}$. Every successful product outcome satisfies the flatness condition. The two weak-outcome protocols are related by a tetrahedral sign flip, giving
 
 $$
-P_{\mathrm{succ}}=\frac{c_*}{2}
-\mathbb E_{\pi_+}\frac{1-\delta^2}{1-\delta a_1}.
+P_{\mathrm{succ}}=\frac{c_{*}}{2}
+\mathbb E_{\pi_{+}}\frac{1-\delta^2}{1-\delta a_1}.
 $$
 
-At $\delta=0$ this equals the one-way optimum. Its derivative at zero is positive because $\mathbb E_{\pi_+}a_1=\epsilon(1-t_*^2)/3>0$. For an explicit evaluation, $|a_1|=q$ with uniform-orbit mass $1/3$ and $b_1=a_1$. On the complementary mass, $|a_1|=u$ and $b_1=-a_1$. Each case splits equally between the two signs before applying the weights. Thus
+At $\delta=0$ this equals the one-way optimum. Its derivative at zero is positive because $\mathbb E_{\pi_{+}}a_1=\epsilon(1-t_{*}^2)/3>0$. For an explicit evaluation, $|a_1|=q$ with uniform-orbit mass $1/3$ and $b_1=a_1$. On the complementary mass, $|a_1|=u$ and $b_1=-a_1$. Each case splits equally between the two signs before applying the weights. Thus
 
 $$
 P_{\mathrm{succ}}
-=\frac{c_*}{2}(1-\delta^2)
+=\frac{c_{*}}{2}(1-\delta^2)
 \left[
-\frac{1+\epsilon\delta(1-t_*)q^2}{3(1-\delta^2q^2)}
-+\frac{2[1+\epsilon\delta(1+t_*)u^2]}{3(1-\delta^2u^2)}
+\frac{1+\epsilon\delta(1-t_{*})q^2}{3(1-\delta^2q^2)}
++\frac{2[1+\epsilon\delta(1+t_{*})u^2]}{3(1-\delta^2u^2)}
 \right].
 $$
 
