@@ -31,4 +31,16 @@ Both outcomes occur with probability $1/2$ for every input. On the minus outcome
 
 The tetrahedral example uses four labels and two bath qubits. Its Bell measurement produces four analogous branches. The scalar magnitudes within a branch are the same for every label, while the phases specify the required correction. The [recovery proof](../science/recovery.md) supplies this measurement construction and the sequential local strategy for up to three labels. The [separable converse](../science/measurements.md) uses product effects and tetrahedral moment constraints to show why four labels can behave differently. [Heralded recovery](../science/heralded.md) uses the same branch condition to quantify the success possible when the bath may report failure. The interactive protocol first uses a full-rank weak effect, then implements a conditional split by conjugating both pieces with the inverse square root of that effect. This is a sequential realization of the complete product POVM.
 
-The [30 milestones](README.md) follow these steps from the recording isometry through the three measurement classes.
+## An inverse-filter branch
+
+Suppose a bath outcome gives a diagonal system operator
+
+```math
+D=\mathrm{diag}(\sqrt3/2,1/2).
+```
+
+The receiver's accepted filter $F=\mathrm{diag}(1/\sqrt3,1)$ gives $FD=I/2$. The complementary receiver effect $I-F^\dagger F$ makes this a complete instrument. The combined success branch has probability $1/4$ on every input, including one entangled with a reference. To show optimality, use the rank-one Choi operator from §2.2.2 to force each accepted composite Kraus operator to be a scalar identity. Apply the contraction condition to the column of $D$ with the smaller modulus.
+
+In the [tetrahedral filter analysis](../science/receiver-filter.md), this reasoning replaces the per-branch fidelity with the minimum of four likelihoods. Completeness still ties all bath outcomes together. Reproduce the Pauli and separable benchmarks first, then compare the conditional Bloch means in the one-way and two-message protocols. For a second example using the same smallest-singular-value criterion, see [Qutrit-Environment-Memory](https://github.com/GoGoKo699/Qutrit-Environment-Memory).
+
+The [30 milestones](README.md) follow these steps from the recording isometry through the recovery tasks.

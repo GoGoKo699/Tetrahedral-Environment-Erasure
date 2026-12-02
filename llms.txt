@@ -8,6 +8,7 @@
 - [Exact recovery](science/recovery.md): Bell construction, the local protocol for up to three labels, minimum gate and message resources, and perturbation stability.
 - [Deterministic fidelity](science/measurements.md): rank-one separable refinement, conditional recovery, a constructive one-way lower bound and a separable upper bound.
 - [Heralded exact recovery](science/heralded.md): the bath defines success, the accepted system correction is trace preserving, and two inter-bath messages attain the separable optimum, strictly above the one-way optimum.
+- [Receiver-flag exact recovery](science/receiver-filter.md): outcome-dependent system inverse filters, exact one-way and separable optima, and certified two-message bounds for the released channel.
 - [Related work](references/RELATED_WORK.md): unrestricted environment-assisted correction, entanglement assistance and related measurement models.
 
 ## Study and verification
@@ -15,3 +16,4 @@
 - [Thirty milestones](learning/README.md): dependency-aware project learning map.
 - [Textbook bridge](learning/anchor-bridge.md): John Watrous, The Theory of Quantum Information.
 - [Verification guide](verification/README.md): reproduce finite checks and find the corresponding analytical proofs.
+- [Qutrit-Environment-Memory](https://github.com/GoGoKo699/Qutrit-Environment-Memory): the same exact-success criterion for memory-limited environment readout on the qutrit Werner–Holevo channel.

@@ -21,6 +21,19 @@ Separable measurements include all local operations and classical communication 
 
 With three or fewer system levels, sequential local measurements restore every finite pure-marker dephasing isometry. The local readout can equalize the outcome probabilities of all three basis labels at every step. Four levels and two bath qubits give the first separation for this architecture.
 
+## Exact recovery with a receiver flag
+
+The same channel also admits a probabilistic recovery task. After the bath measurement, the receiver applies an inverse filter conditioned on the recorded outcome. Its success flag certifies exact recovery of the full input, including any entanglement with a reference. The yield counts every channel use.
+
+| Bath measurement | Exact recovery probability per use |
+|---|---:|
+| Local Pauli benchmark | $`1-1/\sqrt3`$ |
+| One-way local optimum | $`(25-\sqrt{33})/36`$ |
+| Local with two inter-bath messages | At least 0.572574609712 |
+| Separable optimum | $`1/3+4\sqrt3/27`$ |
+
+Two messages improve on one-way readout and remain strictly below the separable optimum. The [receiver-filter analysis](science/receiver-filter.md) gives the complete $5/9$ separable benchmark, the optimized protocols and the continuous upper bounds. The same inverse-filter criterion appears in the memory-limited qutrit channel studied by [Qutrit-Environment-Memory](https://github.com/GoGoKo699/Qutrit-Environment-Memory).
+
 ## Read the science
 
 | Question | Account |
@@ -29,11 +42,12 @@ With three or fewer system levels, sequential local measurements restore every f
 | How does the Bell receiver work, and why are four levels necessary? | [Exact recovery and minimum dimension](science/recovery.md) |
 | How close can separate measurements come on every run? | [Deterministic fidelity](science/measurements.md) |
 | How often can bath holders certify exact recovery? | [Heralded fidelity and success](science/heralded.md) |
+| How much does an outcome-dependent receiver filter recover? | [Receiver-flag recovery](science/receiver-filter.md) |
 | Which tools are inherited from earlier work? | [Related work](references/RELATED_WORK.md) |
 
 ## Learn and reproduce
 
-[Thirty milestones](learning/README.md) connect the project to John Watrous's *The Theory of Quantum Information*. The [reading bridge](learning/anchor-bridge.md) links the textbook material to the proofs. The [verification guide](verification/README.md) documents the finite checks and the scope of their evidence.
+[Thirty milestones](learning/README.md) connect the project to John Watrous's *The Theory of Quantum Information*. The [reading bridge](learning/anchor-bridge.md) links the textbook material to the proofs. The [verification guide](verification/README.md) documents the protocol checks and continuous certificates.
 
 ## Purpose and contact
 
