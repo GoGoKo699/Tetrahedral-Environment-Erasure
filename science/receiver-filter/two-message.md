@@ -84,7 +84,7 @@ For $`b=(v,w,w)`$, equality of likelihoods at label 1 and the pair of labels 3 a
 \lambda=\frac{b_{-,1}-b_{-,2}}{b_{-,1}-b_{-,2}+u-q},\qquad
 \rho r=\lambda b_++(1-\lambda)b_-.
 ```
-The constants satisfy $`0<\lambda,\rho<1`$.
+The constants satisfy $`0\lt \lambda,\rho\lt 1`$.
 
 Bob uses the first four effects $`\overline P_{\rho r_j}/2`$ and sends the outcome to Alice. For outcome $`r`$, she uses four effects $`2w_iP_{a_i}`$. Here $`a_0=r`$, $`a_1=a`$, and $`a_2,a_3`$ are the two other cyclic permutations of $`a`$. The weights are
 ```math
@@ -102,11 +102,13 @@ m(a,b_+)&=(2-2/\sqrt3)^2,\quad
 m(a,b_-)=X_3(1-b_{-,1}/\sqrt3).
 \end{aligned}
 ```
-For the last equality, $`b_-`$ ties likelihoods 1, 3 and 4. The likelihood at label 2 is larger since $`X_2>X_1`$ and $`b_{-,2}<0`$. At every leaf the receiver applies the contraction that inverts its diagonal system Kraus operator up to its smallest singular value, with the complementary effect carrying the failure flag. The exact success probability per channel use is
+For the last equality, $`b_-`$ ties likelihoods 1, 3 and 4. The likelihood at label 2 is larger since $`X_2\gt X_1`$ and $`b_{-,2}\lt 0`$. At every leaf the receiver applies the contraction that inverts its diagonal system Kraus operator up to its smallest singular value, with the complementary effect carrying the failure flag. The exact success probability per channel use is
 ```math
-w_0\left[\frac49+(1-\rho)\frac{2(1+k)-4/9}{1-k}\right]
-+(1-w_0)\left[\lambda (2-2/\sqrt3)^2+(1-\lambda) X_3(1-b_{-,1}/\sqrt3)\right]
-=0.572574609712405\ldots .
+\begin{aligned}
+P_{\mathrm{ach}}&=w_0\left[\frac49+(1-\rho)\frac{2(1+k)-4/9}{1-k}\right]\\
+&\quad +(1-w_0)\left[\lambda (2-2/\sqrt3)^2+(1-\lambda) X_3(1-b_{-,1}/\sqrt3)\right]\\
+&=0.572574609712405\ldots .
+\end{aligned}
 ```
 
 ## Continuous upper certificate

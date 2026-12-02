@@ -17,7 +17,7 @@ The pointwise certificate is
 h(a,b)+\lambda t\le \frac49+\lambda.
 ```
 
-To prove it, set $`s=(a+b)/2`$, $`v=(a-b)/2`$, and $`q=\|s\|`$. Then $`s\perp v`$, $`t=2q^2-1`$, and $`\|v\|^2=1-q^2`$. Write $`w_j=r_j\cdot s`$ and $`d_j=r_j\cdot v`$. The four branch factors are $`(1+w_j)^2-d_j^2`$, with mean $`2(1+q^2)/3`$ by the tetrahedral second moment. This bounds $`h`$ by $`c_*+\lambda(t_*-t)`$ for $`0\le q\le q_*`$, with strict inequality for $`q<q_*`$.
+To prove it, set $`s=(a+b)/2`$, $`v=(a-b)/2`$, and $`q=\|s\|`$. Then $`s\perp v`$, $`t=2q^2-1`$, and $`\|v\|^2=1-q^2`$. Write $`w_j=r_j\cdot s`$ and $`d_j=r_j\cdot v`$. The four branch factors are $`(1+w_j)^2-d_j^2`$, with mean $`2(1+q^2)/3`$ by the tetrahedral second moment. This bounds $`h`$ by $`c_*+\lambda(t_*-t)`$ for $`0\le q\le q_*`$, with strict inequality for $`q\lt q_*`$.
 
 For $`q\ge q_*`$, write $`K=4/9+2\lambda`$, $`L=K-2\lambda q^2`$, and $`z=1-\sqrt L`$. Here $`z\in[2\sqrt3/3-1,1/3]`$. Suppose $`h\ge L`$. This implies $`w_j\ge-z`$ for all $`j`$. Put $`M=\max_j w_j`$. Averaging $`(w_j+z)(M-w_j)\ge0`$ using $`\mathbb E_j w_j=0`$ and $`\mathbb E_j w_j^2=q^2/3`$ gives $`M\ge q^2/(3z)`$. For a maximizing index $`j_*`$, orthogonality implies $`d_{j_*}^2\le(1-q^2)(1-M^2/q^2)`$. Averaging the other three branch factors gives
 ```math
@@ -32,7 +32,7 @@ The last expression is at most $`L`$. Indeed, after substituting $`q^2=(K-(1-z)^
 \left(z^2+\frac{-242+26\sqrt3}{111}z-\frac{11}{37}+\frac{14\sqrt3}{333}\right).
 \end{aligned}
 ```
-The quadratic is strictly negative throughout the interval, since $`z^2\le z/3`$, $`-242+26\sqrt3<-37`$, and $`14\sqrt3<99`$. The product is nonnegative and is strictly positive in the interior. This proves the pointwise inequality for all directions, with equality possible only at $`q=q_*`$ or $`q=1`$.
+The quadratic is strictly negative throughout the interval, since $`z^2\le z/3`$, $`-242+26\sqrt3\lt -37`$, and $`14\sqrt3\lt 99`$. The product is nonnegative and is strictly positive in the interior. This proves the pointwise inequality for all directions, with equality possible only at $`q=q_*`$ or $`q=1`$.
 
 At $`q=q_*`$, let $`u=\sqrt{2\sqrt3-3}`$, $`a=(q_*,u,u)`$, and $`b=(q_*,-u,-u)`$. All four factors equal $`c_*`$. Every equality pair here has equal factors and is a tetrahedral rotation of this pair. To see this, set $`x_j=1+a\cdot r_j`$, $`y_j=1+b\cdot r_j=c_*/x_j`$. Both lists have elementary symmetric polynomials $`e_1=4,e_2=16/3`$. The reciprocal relation then fixes $`e_3(x)=4c_*,e_4(x)=c_*^2`$, so the multiset of $`x_j`$ is fixed. The displayed example has two equal $`x_j`$, so even permutations realize every assignment of the multiset to the four labels. The first direction is then fixed by the tetrahedral frame, and the reciprocals fix the second. At $`q=1`$ the proof requires $`M\ge1`$, hence $`a=b=r_j`$ for some marker vertex.
 

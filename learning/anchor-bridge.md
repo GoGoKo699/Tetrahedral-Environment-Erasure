@@ -36,10 +36,10 @@ The tetrahedral example uses four labels and two bath qubits. Its Bell measureme
 Suppose a bath outcome gives a diagonal system operator
 
 ```math
-D=\operatorname{diag}(\sqrt3/2,1/2).
+D=\mathrm{diag}(\sqrt3/2,1/2).
 ```
 
-The receiver's accepted filter $F=\operatorname{diag}(1/\sqrt3,1)$ gives $FD=I/2$. The complementary receiver effect $I-F^\dagger F$ makes this a complete instrument. The combined success branch has probability $1/4$ on every input, including one entangled with a reference. To show optimality, use the rank-one Choi operator from §2.2.2 to force each accepted composite Kraus operator to be a scalar identity. Apply the contraction condition to the column of $D$ with the smaller modulus.
+The receiver's accepted filter $F=\mathrm{diag}(1/\sqrt3,1)$ gives $FD=I/2$. The complementary receiver effect $I-F^\dagger F$ makes this a complete instrument. The combined success branch has probability $1/4$ on every input, including one entangled with a reference. To show optimality, use the rank-one Choi operator from §2.2.2 to force each accepted composite Kraus operator to be a scalar identity. Apply the contraction condition to the column of $D$ with the smaller modulus.
 
 In the [tetrahedral filter analysis](../science/receiver-filter.md), this reasoning replaces the per-branch fidelity with the minimum of four likelihoods. Completeness still ties all bath outcomes together. Reproduce the Pauli and separable benchmarks first, then compare the conditional Bloch means in the one-way and two-message protocols. For a second example using the same smallest-singular-value criterion, see [Qutrit-Environment-Memory](https://github.com/GoGoKo699/Qutrit-Environment-Memory).
 
