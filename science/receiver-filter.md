@@ -7,7 +7,7 @@ Keep the single-use [tetrahedral product-marker isometry](model.md) on four syst
 | Same Pauli basis on each bath qubit | $`1-1/\sqrt3=0.42264973\ldots`$ |
 | Optimal one-way LOCC | $`(25-\sqrt{33})/36=0.53487326\ldots`$ |
 | Complete separable benchmark | $`5/9=0.55555556\ldots`$ |
-| Optimal two-message LOCC | At least $`0.572574609712405\ldots`$, at most `0.574` |
+| Optimal two-message LOCC | At least $`0.572574609712405\ldots`$, at most `0.573` |
 | Optimal separable POVM | $`1/3+4\sqrt3/27=0.58993345\ldots`$ |
 | Joint Bell readout | $`1`$ |
 

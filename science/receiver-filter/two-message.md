@@ -124,7 +124,7 @@ The verifier covers $`x`$ inside the unit ball with boxes. Permutations and even
 3. With this frozen profile, the roof is bounded by up to five affine functions of $`x`$. The verifier encloses the maximum of each function over the entire Bob box, then allows the full range of $`-v\cdot a`$ over the Alice cell. It accepts a cell only when at least one resulting upper bound is at most the target.
 4. Bisect unresolved cells. Every arithmetic enclosure for scoring uses outward rounding. The Bob-domain exclusion checks use exactly representable dyadic quantities at the allowed depths.
 
-Running `python3 verification/verify_two_message_upper.py 0.574` certified all feasible boxes up to Bob depth ten. Together with the explicit protocol this gives $`0.572574609712405\ldots\le P_2\le0.574`$.
+Running `python3 verification/verify_two_message_upper.py 0.573 --max-depth 13` certified all feasible boxes up to Bob depth twelve. Together with the explicit protocol this gives $`0.572574609712405\ldots\le P_2\le0.573`$.
 
 ## Numerical search
 
