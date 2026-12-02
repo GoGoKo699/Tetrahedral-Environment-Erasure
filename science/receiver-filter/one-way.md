@@ -69,7 +69,7 @@ The weighted directions average to zero and the weights sum to one, giving a com
 ```
 The equality comes from the defining root `z_*`; the remaining marker product is larger. Rotate this measurement to the other first outcomes. The overall exact yield is
 ```math
-P_{\rm one\mbox{-}way}
+P_1
 =\frac{2(1+z_*)-(4/9)z_*}{1-z_*}
 =\frac{25-\sqrt{33}}{36}
 =0.534873259818388\ldots.

@@ -114,7 +114,7 @@ w_0\left[\frac49+(1-\rho)\frac{2(1+k)-4/9}{1-k}\right]
 For an arbitrary real vector $`v`$, Alice's zero Bloch mean gives
 
 ```math
-\mathbb E_a g_a(x)\le \max_{|a|=1}igl[g_a(x)-v\cdot aigr].
+\mathbb E_a g_a(x)\le \max_{|a|=1}\bigl[g_a(x)-v\cdot a\bigr].
 ```
 
 The verifier covers $`x`$ inside the unit ball with boxes. Permutations and even coordinate sign flips preserve the tetrahedron, so $`x_1\ge x_2\ge |x_3|`$ suffices. For each box, a small linear program proposes a vector $`v`$. Its LP objective plays no role in accepting the box. The upper bound is checked over the entire box and every Alice direction as follows.
