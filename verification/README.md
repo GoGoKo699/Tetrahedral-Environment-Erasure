@@ -1,5 +1,9 @@
 # Verification
 
+For the second model, the [split-record verification guide](split_records/README.md) gives the exact checks using SymPy, a reconstruction using mpmath and a standard-library separable certificate.
+
+## Two qubit records
+
 Run the finite checks from the repository root with Python 3.10 or later. The script uses the standard library.
 
 ```sh

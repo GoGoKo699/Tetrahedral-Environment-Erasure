@@ -2,7 +2,7 @@
 
 The released dilation uses the markers `|ψ_j⟩|ψ̄_j⟩` on two bath qubits, with tetrahedral Bloch vectors `r_j`. Write
 ```math
-x_j=1+a\cdot r_j,qquad y_j=1+b\cdot r_j,qquad m(a,b)=\min_j x_jy_j.
+x_j=1+a\cdot r_j,\qquad y_j=1+b\cdot r_j,\qquad m(a,b)=\min_j x_jy_j.
 ```
 For a first-qubit POVM element `2α P_a` and conditional second-qubit element `2β P̄_b`, the squared diagonal coefficients of the induced system Kraus operator are `αβ x_jy_j`. The maximal contribution to the exact recovery probability is `αβ m(a,b)`. If `D` is the induced diagonal Kraus operator, the receiver's accepted filter is `√λ D⁻¹`, with `λ=αβm(a,b)` and zero accepted filter when `λ=0`. It obeys the contraction condition and gives `√λ I` on the system, with the same action on an arbitrary input reference. Conversely, the rank-one Choi matrix of the successful identity channel forces all accepted receiver Kraus operators composed with `D` to be scalar multiples of identity. The receiver instrument's contraction condition bounds their total squared scalar by `λ`.
 
@@ -16,7 +16,7 @@ The order of the qubits can be reversed since complex conjugation preserves the 
 
 Averaging the score inequality `m(a,b)≤x_j y_j` gives `G(a)≤min_j x_j`. For positive `x_j`, set
 ```math
-u_j=x_j^{-1},quad S=\sum_j u_j,quad p_j=u_j/S,quad
+u_j=x_j^{-1},\quad S=\sum_j u_j,\quad p_j=u_j/S,\quad
 \Delta=\tfrac13-\sum_jp_j^2.
 ```
 When `Δ>0`, the point `p` lies strictly inside the sphere `‖Y‖²=1/3` in the hyperplane `ΣY_j=1`. Every pure second effect has `Y_j=y_j/4` on this sphere by the tetrahedral second moment. Let `λ_j>0` be the distance parameter at the sphere along the segment `p+λ_j(e_j−p)`, where `e_j` is the coordinate vector.
@@ -47,7 +47,7 @@ The right-hand side is convex in `t`. On `[1/3,3/√10]` its maximum is at an en
 
 In the remaining cap, take `ρ=√(t⁻²−1)≤1/3`, and let `φ` be the azimuth of the transverse part of `a` measured from the projection of one of the other markers. The formula for `U` is invariant under cyclic permutation and reflection of those three markers, so `0≤φ≤π/3` suffices. In these coordinates let `g=(1+ρ²)⁻¹/²`. The four entries are
 ```math
-x_0=1+g,qquad x_{j+1}=1+g\Big[-\tfrac13+\tfrac{2\sqrt2}3\rho\cos(\phi-2\pi j/3)\Big],\quad j=0,1,2.
+x_0=1+g,\qquad x_{j+1}=1+g\Big[-\tfrac13+\tfrac{2\sqrt2}3\rho\cos(\phi-2\pi j/3)\Big],\quad j=0,1,2.
 ```
 The accompanying verifier encloses `U` and its first two radial derivatives with outward-rounded intervals, using the rational coordinate `z=tan(φ/2)`. A subdivision covers `0≤ρ≤43/128` and `0≤z≤75/128`, including the cap. It certifies `Δ>0` on the whole rectangle, `∂²ρ U<0` for `0≤ρ≤1/32`, and `∂ρ U<0` for `1/32≤ρ≤43/128`. This verification bounds the continuous domain through interval enclosures on boxes. At `ρ=0` the first derivative vanishes since `x_0'=0`, the three other `x_j` are equal, and their derivatives sum to zero. Consequently `U(a)≤U(r_0)` on the cap. Evaluating at the marker gives `S=5`, `p=(1,3,3,3)/10`, and `s=(9,√33,√33,√33)/30`. Thus
 ```math
