@@ -77,7 +77,7 @@ The bracket is positive because $`(1+cx)^3\ge 1+3cx`$. Jensen's inequality now g
 
 ## A one-way local protocol with fidelity $`7/8`$
 
-The first helper measures the tetrahedral POVM with effects $`P_{r_j}/2`$ and sends the index $`j`$ to the second helper. For $`j=1`$, the second helper uses a four-outcome POVM whose effects are $`2\beta\,\overline{P_b}`$. Specify each $`b`$ by the vector $`p^b`$ and choose these probabilities and trace-normalized weights $`\beta`$.
+The first helper measures the tetrahedral POVM with effects $`P_{r_j}/2`$ and sends the index $`j`$ to the second helper. For $`j=1`$ the second helper uses four effects $`2\beta\,\overline{P_b}`$. The table gives each probability vector $`p^b`$ and its trace-normalized weight $`\beta`$.
 
 | $`p^b`$ | $`\beta`$ |
 | --- | ---: |
