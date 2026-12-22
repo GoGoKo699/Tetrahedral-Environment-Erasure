@@ -22,8 +22,8 @@ Let $`\lambda_*`$ be the supremum of feasible larger Schmidt probabilities. A la
 
 | Readout | Guarantee |
 |---|---|
-| A finishes first | Exactly $`\lambda=1/2`$ |
-| B finishes first | Impossible even at $`\lambda=1/2`$ |
+| One-way A → B | Exactly $`\lambda=1/2`$ |
+| One-way B → A | Impossible even at $`\lambda=1/2`$ |
 | [Two inter-bath messages](split-records/bell.md) | Feasible at $`11/16`$ and up to about $`0.688943`$ in a specified Bell family |
 | [Four inter-bath messages](split-records/interactive.md) | Feasible at the lower endpoint, about $`0.74620751`$ |
 | [Separable measurement](split-records/separable.md) | Feasible at $`4/5`$ |
@@ -59,7 +59,7 @@ Every intermediate branch now has a useful constraint. The Gram of its four unno
 
 ## Why neither one-way order can use a weaker pair
 
-**A finishes first.** Refine A's measurement into vectors with Schmidt slices forming the columns of $`V_a`$. Each outcome has constant probability $`p_a`$ over the four paths. The tetrahedral projectors span the Hermitian qubit matrices. With $`\Lambda=\mathrm{diag}(\lambda,1-\lambda)`$ this forces
+**One-way A → B.** Refine A's measurement into vectors with Schmidt slices forming the columns of $`V_a`$. Each outcome has constant probability $`p_a`$ over the four paths. The tetrahedral projectors span the Hermitian qubit matrices. With $`\Lambda=\mathrm{diag}(\lambda,1-\lambda)`$ this forces
 
 ```math
 V_a\Lambda V_a^\dagger=p_a I.
@@ -67,7 +67,7 @@ V_a\Lambda V_a^\dagger=p_a I.
 
 At $`\lambda=1`$ the rank condition fails. Otherwise $`V_a^\dagger V_a=p_a\Lambda^{-1}`$ on every nonzero outcome. Completeness gives $`\sum_a V_a^\dagger V_a=2I`$ and $`\sum_a p_a=1`$, so $`\lambda=1/2`$. A Bell pair suffices by teleporting A's marker to B.
 
-**B finishes first.** A refined B outcome leaves $`t_j\otimes u_j`$ with $`u_j`$ in dimension at most two. Normalize their common nonzero squared norm to one. Entrywise division of the branch Gram by $`C`$ gives
+**One-way B → A.** A refined B outcome leaves $`t_j\otimes u_j`$ with $`u_j`$ in dimension at most two. Normalize their common nonzero squared norm to one. Entrywise division of the branch Gram by $`C`$ gives
 
 ```math
 \mathrm{Gram}(u)=G(q)=(Z^\dagger\mathrm{diag}(q)Z)\oslash C
@@ -97,7 +97,7 @@ The right side has norm at most $`\rho^2`$ by the sum of squares inequality. But
 
 ## Comparing resources
 
-Feasibility at $`L\gt1/2`$ extends to every $`x\in[1/2,L]`$. Set $`p=(x+L-1)/(2L-1)`$. Measure one half of $`\chi_x`$ with diagonal Kraus operators whose squared diagonals are
+Feasibility at $`1/2\lt L\lt 1`$ extends to every $`x\in[1/2,L]`$. Set $`p=(x+L-1)/(2L-1)`$. Measure one half of $`\chi_x`$ with diagonal Kraus operators whose squared diagonals are
 
 ```math
 \begin{aligned}

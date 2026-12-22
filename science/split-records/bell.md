@@ -2,7 +2,7 @@
 
 At $`\lambda=11/16`$ the holders can correct every outcome by exchanging just two messages. B first sends a vertex. A measures its marker and half-pair together and sends a Bell result. B finishes by reading the phase label for the receiver. The [one-way bounds](../split-records.md) make the message count optimal.
 
-We optimize a particular class. B's initial filter preserves orthogonal output sectors for the two Schmidt bits. For each filter outcome, the Bell basis at A pulls the Schmidt Pauli $`Z`$ back to $`\pm Q_k`$ for a single vertex $`k`$, where $`Q_k=2t_kt_k^\dagger-I`$. The optimum below permits arbitrary mixtures, unequal effects and multiple filter outcomes per vertex. It imposes no upper bound on general two-message LOCC.
+We optimize a particular class. B's initial filter preserves orthogonal output sectors for the two Schmidt bits. For each filter outcome, the Bell basis at A pulls the Schmidt Pauli $`Z`$ back to $`\pm Q_k`$ for a single vertex $`k`$, where $`Q_k=2t_{k}t_{k}^\dagger-I`$. The optimum below permits arbitrary mixtures, unequal effects and multiple filter outcomes per vertex. It imposes no upper bound on general two-message LOCC.
 
 ## What the filter must do
 
