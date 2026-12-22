@@ -1,6 +1,6 @@
 # Tetrahedral Environment Erasure
 
-**When does reversing dephasing require a joint measurement of the environment?** Four system levels are enough. Two bath qubits carry product records of the system's basis label. A Bell measurement of the records, followed by a phase correction, restores the entire input. Separate bath holders who communicate classically cannot match it.
+**When does reversing dephasing require a joint measurement of the environment?** Four system levels are enough. Two bath qubits carry product records of the system's basis label. A Bell measurement of the records, followed by a phase correction, restores the entire input. Without shared entanglement, separate bath holders who communicate classically cannot match it.
 
 The Bell receiver uses one inter-bath CNOT and a Hadamard before readout. Its four outcomes tell the receiver which Pauli phase to undo. Every outcome succeeds, including when the input is entangled with an external reference.
 
@@ -34,6 +34,19 @@ The same channel also admits a probabilistic recovery task. After the bath measu
 
 Two messages improve on one-way readout and remain strictly below the separable optimum. The [receiver-filter analysis](science/receiver-filter.md) gives the complete $5/9$ separable benchmark, the optimized protocols and the continuous upper bounds. The same inverse-filter criterion appears in the memory-limited qutrit channel studied by [Qutrit-Environment-Memory](https://github.com/GoGoKo699/Qutrit-Environment-Memory).
 
+## Can a weak entangled pair unlock a phase record?
+
+Consider a different split. The first holder keeps a tetrahedral qubit. The second gets one of four independent markers with pairwise overlap $`\sqrt3/2`$. [Tetrahedral Dephasing Threshold](https://github.com/GoGoKo699/Tetrahedral-Dephasing-Threshold) proves that the channel has a unique four-phase mixture. Reading the phase exactly now means distinguishing four orthogonal signals in an eight-dimensional bath.
+
+In [this split-record task](science/split-records.md), let $`\lambda`$ be the larger Schmidt probability of the only shared pair. A larger value means less entanglement. **Four messages between holders work at about 0.746208, where both one-way orders fail.** Two bits then tell the receiver which phase to undo. The supremum for exact recovery on every outcome satisfies
+
+```math
+\frac12+\frac{34819\sqrt2}{200000}
+\le\lambda_*\le\frac{666648}{800010}.
+```
+
+Can finite-round local operations and classical communication reach $`3/4`$? This remains open. A separable measurement already works at $`4/5`$, so a negative answer would need a stronger restriction.
+
 ## Read the science
 
 | Question | Account |
@@ -43,6 +56,7 @@ Two messages improve on one-way readout and remain strictly below the separable 
 | How close can separate measurements come on every run? | [Deterministic fidelity](science/measurements.md) |
 | How often can bath holders certify exact recovery? | [Heralded fidelity and success](science/heralded.md) |
 | How much does an outcome-dependent receiver filter recover? | [Receiver-flag recovery](science/receiver-filter.md) |
+| How much shared entanglement suffices in the second model? | [Split records and exact recovery](science/split-records.md) |
 | Which tools are inherited from earlier work? | [Related work](references/RELATED_WORK.md) |
 
 ## Learn and reproduce

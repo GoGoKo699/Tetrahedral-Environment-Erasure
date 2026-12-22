@@ -44,3 +44,11 @@ The receiver's accepted filter $F=\mathrm{diag}(1/\sqrt3,1)$ gives $FD=I/2$. The
 In the [tetrahedral filter analysis](../science/receiver-filter.md), this reasoning replaces the per-branch fidelity with the minimum of four likelihoods. Completeness still ties all bath outcomes together. Reproduce the Pauli and separable benchmarks first, then compare the conditional Bloch means in the one-way and two-message protocols. For a second example using the same smallest-singular-value criterion, see [Qutrit-Environment-Memory](https://github.com/GoGoKo699/Qutrit-Environment-Memory).
 
 The [30 milestones](README.md) follow these steps from the recording isometry through the recovery tasks.
+
+## Why the first measurement matters
+
+Use [Watrous §§6.1.3 and 6.2.1](https://jhwatrous.github.io/TQI.6.pdf) for the distinction between local protocols and separable measurements and for pure-state transformations. In the [split-record model](../science/split-records.md), a more entangled pair can supply a weaker one. The larger Schmidt probability therefore moves **up** as the required resource decreases.
+
+Suppose A finishes its measurement first. Write $`V`$ for a rank-one outcome reshaped into a matrix on the marker and resource qubits. Let $`\Lambda=\mathrm{diag}(\lambda,1-\lambda)`$. The four marker expectations of $`V\Lambda V^\dagger`$ must be equal because no prefix of a correctable transcript reveals the path. The four tetrahedral projectors span the Hermitian matrices. Thus this operator equals $`pI`$.
+
+For $`p\gt0`$, the matrix $`V\sqrt\Lambda`$ is a scaled unitary. Sum $`\sqrt\Lambda V^\dagger V\sqrt\Lambda=pI`$ over outcomes. Completeness makes the left side $`2\Lambda`$ and normalization makes the right side $`I`$. The pair must be maximally entangled. Trace the [four-message protocol](../science/split-records/interactive.md) to the point where A measures only the resource bit. Its marker survives, so the argument for a completed rank-one readout no longer applies. The [separable certificate](../science/split-records/separable.md) poses a different question. Which local measurement could start such a protocol while preserving orthogonality?

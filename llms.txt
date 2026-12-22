@@ -9,6 +9,8 @@
 - [Deterministic fidelity](science/measurements.md): rank-one separable refinement, conditional recovery, a constructive one-way lower bound and a separable upper bound.
 - [Heralded exact recovery](science/heralded.md): the bath defines success, the accepted system correction is trace preserving, and two inter-bath messages attain the separable optimum, strictly above the one-way optimum.
 - [Receiver-flag exact recovery](science/receiver-filter.md): outcome-dependent system inverse filters, exact one-way and separable optima, and certified two-message bounds for the released channel.
+- [Split records](science/split-records.md) considers a different second record of dimension four with overlap sqrt(3)/2, one shared pair, and no flag. Tetrahedral-Dephasing-Threshold proves the unique phase mixture. Four inter-bath messages suffice at 0.74620751. The 3/4 case is open for finite-round LOCC even though a separable measurement works at 4/5.
+- [Exact certificates](verification/split_records/README.md) cover both one-way orders, the 11/16 protocol, the four-message construction, separable feasibility and the PPT bound.
 - [Related work](references/RELATED_WORK.md): unrestricted environment-assisted correction, entanglement assistance and related measurement models.
 
 ## Study and verification
